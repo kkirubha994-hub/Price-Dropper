@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PriceDropper | Smart Shopping Companion</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0B0B12;
+    --card: #171426;
+    --text: #F8F7FF;
+    --muted: #A39BB8;
+    --primary: #A78BFA;
+    --cyan: #22D3EE;
+    --border: #302943;
+    --soft: #211B35;
+    --green: #5FFFC0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #A78BFA, #22D3EE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-tag {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.theme-btn {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 18px;
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    padding: 65px 20px 45px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, #7138d855, transparent 35%),
+        radial-gradient(circle at 85% 75%, #06b6d433, transparent 35%);
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 9px 17px;
+    background: #211B35;
+    border: 1px solid #49376C;
+    color: var(--cyan);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 57px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #A78BFA, #22D3EE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 17px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #0005;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #7653A8;
+    box-shadow: 0 12px 35px #7357ed18;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.card-title span {
+    color: var(--cyan);
+}
+
+/* INPUTS */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 18px 0 9px;
+    color: #D8D0E9;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    background: #100E19;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 14px;
+    transition: 0.2s;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px #22D3EE18;
+}
+
+.input-wrap span {
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+input {
+    width: 100%;
+    padding: 15px 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #756C89;
+}
+
+.quick-title {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.quick-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.quick-buttons button {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid #49376C;
+    background: var(--soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.quick-buttons button:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 15px #A78BFA55;
+}
+
+.calculate-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #7C3AED, #06B6D4);
+    box-shadow: 0 0 22px #8B5CF655;
+    transition: 0.3s;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px #22D3EE77;
+}
+
+#message {
+    color: #FF8298;
+    font-size: 12px;
+    margin-top: 12px;
+    min-height: 15px;
+}
+
+/* RESULT */
+
+.result-card {
+    background: linear-gradient(145deg, #211638, #102B3C);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #7653A8;
+}
+
+.result-card::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #A78BFA18;
+    top: -80px;
+    right: -60px;
+}
+
+.result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    gap: 10px;
+}
+
+.result-top h3 {
+    font-size: 17px;
+}
+
+.status {
+    background: #ffffff20;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    color: var(--cyan);
+}
+
+.result-caption {
+    margin-top: 45px;
+    color: #C3B8DF;
+    font-size: 13px;
+}
+
+.final-price {
+    font-size: clamp(34px, 5vw, 45px);
+    font-weight: 800;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+    color: var(--green);
+    text-shadow: 0 0 18px #5FFFC055;
+}
+
+.saved-text {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 14px;
+    background: #5FFFC01C;
+    color: var(--green);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.result-details {
+    margin-top: 30px;
+    border-top: 1px solid #ffffff25;
+    padding-top: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: #D0C5E5;
+}
+
+.detail-row strong {
+    color: white;
+}
+
+.progress-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 24px;
+    color: #D0C5E5;
+}
+
+.progress-bg {
+    height: 9px;
+    margin-top: 10px;
+    background: #ffffff22;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8AFFBD, #22D3EE);
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.result-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.result-actions button {
+    flex: 1;
+    padding: 12px 5px;
+    border-radius: 10px;
+    border: 1px solid #ffffff35;
+    color: white;
+    background: #ffffff13;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.result-actions button:hover {
+    background: #ffffff28;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.stat:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px #22D3EE15;
+}
+
+.stat-icon {
+    font-size: 22px;
+}
+
+.stat h3 {
+    font-size: 20px;
+    margin-top: 12px;
+    color: var(--cyan);
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* HISTORY */
+
+.history-section {
+    margin-top: 35px;
+    margin-bottom: 40px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+    gap: 10px;
+}
+
+.clear-btn {
+    border: none;
+    background: transparent;
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.history-list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.history-item {
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item p {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.history-price {
+    text-align: right;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 20px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--cyan);
+}
+
+/* ANIMATION */
+
+@keyframes pop {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate {
+    animation: pop 0.4s ease;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    .nav-tag {
+        display: none;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+
+@media(max-width: 380px) {
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">Price<span>Dropper.</span> ✦</div>
+
+    <div class="nav-right">
+        <div class="nav-tag">SMART SHOPPING COMPANION</div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+            ☀️
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-label">
+        ✦ YOUR PERSONAL SAVINGS ASSISTANT
+    </div>
+
+    <h1>
+        Less Spending.<br>
+        <span>More Living.</span>
+    </h1>
+
+    <p>
+        Don't just shop. Shop smarter.<br>
+        Calculate discounts and discover your real savings.
+    </p>
+
+</section>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="section-heading">
+        <h2>Welcome to your savings dashboard 👋</h2>
+        <p>Enter your product details and let PriceDropper do the math.</p>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- INPUT CARD -->
+
+        <section class="card">
+
+            <div class="card-title">
+                🛍️ Product <span>Details</span>
+            </div>
+
+            <label for="product">Product Name (Optional)</label>
+
+            <div class="input-wrap">
+                <span>✦</span>
+                <input type="text" id="product"
+                placeholder="e.g. Wireless Headphones">
+            </div>
+
+            <label for="price">Original Price</label>
+
+            <div class="input-wrap">
+                <span>₹</span>
+                <input type="number" id="price"
+                placeholder="Enter product price"
+                min="0" step="any">
+            </div>
+
+            <label for="discount">Discount Percentage</label>
+
+            <div class="input-wrap">
+                <span>%</span>
+                <input type="number" id="discount"
+                placeholder="Enter discount"
+                min="0" max="100" step="any">
+            </div>
+
+            <div class="quick-title">
+                QUICK DISCOUNT PICKS
+            </div>
+
+            <div class="quick-buttons">
+                <button onclick="setDiscount(10)">10%</button>
+                <button onclick="setDiscount(20)">20%</button>
+                <button onclick="setDiscount(30)">30%</button>
+                <button onclick="setDiscount(40)">40%</button>
+                <button onclick="setDiscount(50)">50%</button>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateDiscount()">
+                Calculate My Savings →
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <!-- RESULT CARD -->
+
+        <section class="card result-card" id="resultCard">
+
+            <div class="result-top">
+                <h3>✨ Your Savings</h3>
+                <div class="status" id="status">READY TO SAVE</div>
+            </div>
+
+            <div class="result-caption">YOUR FINAL PRICE</div>
+
+            <div class="final-price" id="final">₹0.00</div>
+
+            <div class="saved-text" id="savedBadge">
+                🎉 Start calculating your savings
+            </div>
+
+            <div class="result-details">
+
+                <div class="detail-row">
+                    <span>Original Price</span>
+                    <strong id="original">₹0.00</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Discount Applied</span>
+                    <strong id="percentage">0%</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>You Save</span>
+                    <strong id="saved">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-title">
+                <span>Your Savings Progress</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-bg">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <div class="result-actions">
+                <button onclick="copyResult()">📋 Copy Result</button>
+                <button onclick="shareResult()">↗ Share Deal</button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">💰</div>
+            <h3 id="totalSaved">₹0.00</h3>
+            <p>Total Money Saved</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🛒</div>
+            <h3 id="totalDeals">0</h3>
+            <p>Products Calculated</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🏆</div>
+            <h3 id="bestDiscount">0%</h3>
+            <p>Best Discount Found</p>
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history-section">
+
+        <div class="history-head">
+            <div>
+                <h2>Recent Calculations</h2>
+                <p style="color:var(--muted);font-size:12px;margin-top:6px">
+                    Your recent shopping savings
+                </p>
+            </div>
+
+            <button class="clear-btn" onclick="clearHistory()">
+                Clear History
+            </button>
+        </div>
+
+        <div class="history-list" id="historyList">
+            <div class="empty-history">
+                🛍️ Your shopping history will appear here.
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <strong>PriceDropper ✦</strong><br>
+    Smart Shopping. Smarter Savings.<br>
+    © 2026 PriceDropper. All Rights Reserved.
+</footer>
+
+<script>
+
+// Shopping history and statistics
+let history = [];
+let totalSavings = 0;
+let bestDiscount = 0;
+let lastResult = null;
+
+// Quick discount selection
+function setDiscount(value) {
+    document.getElementById("discount").value = value;
+    document.getElementById("message").textContent = "";
+}
+
+// Currency formatting
+function formatMoney(amount) {
+    return "₹" + amount.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+// Main discount calculation
+function calculateDiscount() {
+
+    const productName =
+        document.getElementById("product").value.trim()
+        || "Unnamed Product";
+
+    const priceValue = document.getElementById("price").value;
+    const discountValue = document.getElementById("discount").value;
+
+    const message = document.getElementById("message");
+
+    message.textContent = "";
+
+    // Check empty fields
+    if (priceValue.trim() === "" || discountValue.trim() === "") {
+        message.textContent = "⚠ Please enter both price and discount.";
+        return;
+    }
+
+    const price = Number(priceValue);
+    const discount = Number(discountValue);
+
+    // Validate numerical values
+    if (!Number.isFinite(price) ||
+        !Number.isFinite(discount) ||
+        price <= 0 ||
+        discount < 0 ||
+        discount > 100) {
+
+        message.textContent =
+            "⚠ Enter a valid price and discount between 0 and 100.";
+        return;
+    }
+
+    // Calculate savings
+    const savedAmount = price * discount / 100;
+    const finalPrice = price - savedAmount;
+
+    // Store result
+    lastResult = {
+        productName,
+        price,
+        discount,
+        savedAmount,
+        finalPrice
+    };
+
+    // Display calculated results
+    document.getElementById("final").textContent =
+        formatMoney(finalPrice);
+
+    document.getElementById("original").textContent =
+        formatMoney(price);
+
+    document.getElementById("percentage").textContent =
+        discount + "%";
+
+    document.getElementById("saved").textContent =
+        formatMoney(savedAmount);
+
+    document.getElementById("savedBadge").textContent =
+        "🎉 You saved " + formatMoney(savedAmount);
+
+    // Dynamic deal status
+    document.getElementById("status").textContent =
+        discount >= 50 ? "MEGA DEAL 🔥" :
+        discount >= 30 ? "GREAT DEAL ✨" :
+        "DEAL CALCULATED";
+
+    // Update savings progress
+    document.getElementById("progress").style.width =
+        discount + "%";
+
+    document.getElementById("progressText").textContent =
+        discount + "%";
+
+    // Result animation
+    const resultCard = document.getElementById("resultCard");
+
+    resultCard.classList.remove("animate");
+    void resultCard.offsetWidth;
+    resultCard.classList.add("animate");
+
+    // Update statistics
+    totalSavings += savedAmount;
+    bestDiscount = Math.max(bestDiscount, discount);
+
+    document.getElementById("totalSaved").textContent =
+        formatMoney(totalSavings);
+
+    document.getElementById("totalDeals").textContent =
+        history.length + 1;
+
+    document.getElementById("bestDiscount").textContent =
+        bestDiscount + "%";
+
+    // Add product to shopping history
+    history.unshift(lastResult);
+
+    updateHistory();
+}
+
+// Update recent calculations
+function updateHistory() {
+
+    const historyList = document.getElementById("historyList");
+
+    historyList.innerHTML = "";
+
+    history.slice(0, 5).forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const left = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = item.productName;
+
+        const description = document.createElement("p");
+        description.textContent =
+            item.discount + "% discount on " +
+            formatMoney(item.price);
+
+        left.append(name, description);
+
+        const right = document.createElement("div");
+        right.className = "history-price";
+
+        const final = document.createElement("div");
+        final.textContent = formatMoney(item.finalPrice);
+
+        const saved = document.createElement("p");
+        saved.textContent =
+            "Saved " + formatMoney(item.savedAmount);
+
+        right.append(final, saved);
+
+        row.append(left, right);
+        historyList.appendChild(row);
+
+    });
+}
+
+// Copy calculated result
+async function copyResult() {
+
+    if (!lastResult) {
+        document.getElementById("message").textContent =
+            "Calculate a discount first!";
+        return;
+    }
+
+    const text =
+        "PriceDropper Shopping Deal\n" +
+        "Product: " + lastResult.productName + "\n" +
+        "Original Price: " + formatMoney(lastResult.price) + "\n" +
+        "Discount: " + lastResult.discount + "%\n" +
+        "You Save: " + formatMoney(lastResult.savedAmount) + "\n" +
+        "Final Price: " + formatMoney(lastResult.finalPrice);
+
+    try {
+        await navigator.clipboard.writeText(text);
+
+        document.getElementById("message").textContent =
+            "✓ Result copied successfully!";
+
+    } catch (error) {
+
+        document.getElementById("message").textContent =
+            "Clipboard unavailable. Please copy manually.";
+
+    }
+}
+
+// Share shopping deal
+async function shareResult() {
+
+    if (!lastResult) {
+        document.getElementById("message").textContent =
+            "Calculate a discount first!";
+        return;
+    }
+
+    const text =
+        "Check out my PriceDropper deal!\n" +
+        "Original: " + formatMoney(lastResult.price) + "\n" +
+        "Discount: " + lastResult.discount + "%\n" +
+        "Final Price: " + formatMoney(lastResult.finalPrice) + "\n" +
+        "I saved " + formatMoney(lastResult.savedAmount) + "!";
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "My PriceDropper Deal",
+                text: text
+            });
+        } catch (error) {
+            // User cancelled sharing
+        }
+
+    } else {
+
+        try {
+            await navigator.clipboard.writeText(text);
+
+            document.getElementById("message").textContent =
+                "Sharing unavailable. Deal copied instead!";
+
+        } catch (error) {
+
+            document.getElementById("message").textContent =
+                "Sharing is unavailable in this browser.";
+
+        }
+    }
+}
+
+// Theme toggle
+function toggleTheme() {
+
+    // This version uses a consistent dark theme.
+    document.getElementById("message").textContent =
+        "Midnight Neon theme is active! ✨";
+
+}
+
+// Clear all calculations
+function clearHistory() {
+
+    history = [];
+    totalSavings = 0;
+    bestDiscount = 0;
+    lastResult = null;
+
+    document.getElementById("totalSaved").textContent = "₹0.00";
+    document.getElementById("totalDeals").textContent = "0";
+    document.getElementById("bestDiscount").textContent = "0%";
+
+    document.getElementById("historyList").innerHTML =
+        '<div class="empty-history">🛍️ Your shopping history will appear here.</div>';
+
+    document.getElementById("final").textContent = "₹0.00";
+    document.getElementById("original").textContent = "₹0.00";
+    document.getElementById("percentage").textContent = "0%";
+    document.getElementById("saved").textContent = "₹0.00";
+
+    document.getElementById("savedBadge").textContent =
+        "🎉 Start calculating your savings";
+
+    document.getElementById("status").textContent =
+        "READY TO SAVE";
+
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("progressText").textContent = "0%";
+    document.getElementById("message").textContent = "";
+}
+
+// Press Enter to calculate
+document.querySelectorAll("input").forEach(input => {
+
+    input.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            calculateDiscount();
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
